@@ -1,0 +1,15 @@
+[package]
+name = "blank"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The template app: copy this folder to start a new app on the skeleton"
+
+[lints]
+workspace = true
+
+[dependencies]
+skeleton-ui = { workspace = true }
+egui = { workspace = true }

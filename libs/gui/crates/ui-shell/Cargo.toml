@@ -1,0 +1,57 @@
+[package]
+name = "gui-ui-shell"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The app shell and title bar of the gui UI library, and its eframe entry point"
+autotests = false
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "gui-ui-panels/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["dep:eframe"]
+# `gui_ui::testing`.
+testing = ["gui-ui-panels/testing"]
+
+[dependencies]
+gui-ui-panels = { workspace = true }
+gui-behavior = { workspace = true }
+# `open::CAN_REVEAL`: whether the start screen offers Show in Folder.
+gui-platform = { workspace = true }
+gui-theme = { workspace = true }
+gui-ui-macros = { workspace = true }
+egui = { workspace = true }
+# `clipboard`: copy and paste through the system's clipboard (without it, egui simulates one inside the app only).
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "x11", "default_fonts", "clipboard"], optional = true }
+gui-host = { workspace = true }
+# `ui`: `desktop::fits`, for `embed::before_ui`'s first fit.
+gui-window = { workspace = true, features = ["ui"] }
+gui-i18n = { workspace = true, features = ["collate"] }
+# The saved forms of `ScreenMode`, `RecentView` and `RecentSort`.
+serde = { workspace = true }
+# The caption button icons.
+gui-svg = { workspace = true, features = ["draw"] }
+# `std::time::Instant` on native; the browser clock on wasm, where `Instant::now` panics.
+web-time = "1.1"
+
+# `embed::before_ui` takes the root window's handle (eframe's `Frame`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+raw-window-handle = "0.6"
+
+# `AppSpec::new` installs `gui_window::system::SystemWindows`, which reads AppKit without gui-window's egui layer.
+[target.'cfg(target_os = "macos")'.dependencies]
+gui-window = { workspace = true, features = ["appkit"] }
+

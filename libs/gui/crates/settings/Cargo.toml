@@ -1,0 +1,37 @@
+[package]
+autotests = false
+name = "gui-settings"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Shared settings storage for the GUI suite: platform folders, config.toml, atomic saves, recovery and migration"
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lints]
+workspace = true
+
+[features]
+# The in-memory `SettingsFiles` for tests in other crates (`gui_settings::testing`).
+testing = []
+
+[dependencies]
+gui-atomic = { workspace = true }
+gui-host = { workspace = true }
+log = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { workspace = true }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+toml_edit = { version = "0.25", features = ["serde"] }
+web-time = "1.1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dirs = "7"
+
+# `LocalStorageFiles`: the browser's localStorage.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Storage", "Window"] }
+

@@ -1,0 +1,19 @@
+[package]
+name = "skeleton-ui"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The window every skeleton app shares: app shell with menu bar, commands, toolbar, status bar, About and appearance"
+
+[lints]
+workspace = true
+
+[dependencies]
+skeleton-core = { workspace = true }
+gui = { workspace = true, features = ["ui-app", "menu", "keymap"] }
+egui = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+png = "0.18"

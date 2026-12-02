@@ -1,0 +1,73 @@
+# Disabled until the repository variable SKELETON_WORKFLOWS is set to "enabled"
+# (Settings › Secrets and variables › Actions › Variables). Every job checks it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  # What eframe, the PipeWire screen capture (bindgen) and XCB link against on Linux.
+  LINUX_PACKAGES: >-
+    pkg-config clang libclang-dev libxkbcommon-dev libwayland-dev libxcb1-dev libxcb-randr0-dev
+    libxcb-shm0-dev libxcb-xfixes0-dev libpipewire-0.3-dev libgbm-dev libegl-dev
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Clippy
+    if: vars.SKELETON_WORKFLOWS == 'enabled'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Linux libraries
+        run: read -ra pkgs <<< "$LINUX_PACKAGES" && sudo apt-get update -qq && sudo apt-get install -y -qq "${pkgs[@]}"
+      - run: cargo clippy --locked --all-targets -- -D warnings
+
+  test:
+    name: Test (${{ matrix.name }})
+    if: vars.SKELETON_WORKFLOWS == 'enabled'
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x86_64, os: ubuntu-24.04 }
+          - { name: macos-aarch64, os: macos-15 }
+          - { name: windows-x86_64, os: windows-2025 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: read -ra pkgs <<< "$LINUX_PACKAGES" && sudo apt-get update -qq && sudo apt-get install -y -qq "${pkgs[@]}"
+      - run: cargo test --locked

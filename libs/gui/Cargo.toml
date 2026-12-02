@@ -1,0 +1,76 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+log = "0.4"
+# internal: add each crate here as `gui-<name> = { path = "crates/<name>" }`
+gui-platform = { path = "crates/platform" }
+gui-win32 = { path = "crates/win32" }
+gui-appkit = { path = "crates/appkit" }
+kurbo = "0.13"
+thiserror = "2"
+gui-behavior = { path = "crates/behavior" }
+gui-atomic = { path = "crates/atomic" }
+gui-codepage = { path = "crates/codepage" }
+gui-docpath = { path = "crates/docpath" }
+gui-fonts-build = { path = "crates/fonts-build" }
+gui-host = { path = "crates/host" }
+gui-i18n = { path = "crates/i18n" }
+gui-keymap = { path = "crates/keymap" }
+gui-menu = { path = "crates/menu" }
+gui-quit = { path = "crates/quit" }
+gui-settings = { path = "crates/settings" }
+gui-svg = { path = "crates/svg" }
+gui-theme = { path = "crates/theme" }
+gui-tracked = { path = "crates/tracked" }
+gui-ui = { path = "crates/ui" }
+gui-ui-contract = { path = "crates/ui-contract" }
+gui-ui-panels = { path = "crates/ui-panels" }
+gui-ui-shell = { path = "crates/ui-shell" }
+gui-ui-widgets = { path = "crates/ui-widgets" }
+gui-ui-macros = { path = "crates/ui-macros" }
+gui-xml = { path = "crates/xml" }
+gui-window = { path = "crates/window" }
+# egui's colour types alone, for crates that convert to and from them without egui.
+ecolor = { version = "0.37", default-features = false }
+egui = { version = "0.37", default-features = false }
+bitflags = "2"
+scoped-tls = "1"
+smallvec = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+typeid = "1"
+# All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+# Features this vendored copy removed (they needed crates it does not carry) leave their `cfg`s behind as dead code.
+unexpected_cfgs = "allow"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+
+[patch.crates-io]
+
+ecolor = { path = "../egui/crates/ecolor" }
+emath = { path = "../egui/crates/emath" }
+epaint = { path = "../egui/crates/epaint" }
+epaint_default_fonts = { path = "../egui/crates/epaint_default_fonts" }
+egui = { path = "../egui/crates/egui" }
+egui-winit = { path = "../egui/crates/egui-winit" }
+egui-wgpu = { path = "../egui/crates/egui-wgpu" }
+egui_glow = { path = "../egui/crates/egui_glow" }
+eframe = { path = "../egui/crates/eframe" }
+winit = { path = "../winit" }

@@ -1,0 +1,32 @@
+[package]
+name = "gui-menu"
+publish = false
+description = "A GUI app's menus: layouts for macOS, Windows, Linux and the web, shortcuts from gui-keymap, a macOS backend (in gui-window), and key equivalents fed back to egui."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+autotests = false
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lib]
+# All tests share the integration binary, including the AppKit main-thread probe.
+test = false
+
+[dependencies]
+gui-behavior = { workspace = true }
+gui-host = { workspace = true }
+gui-i18n = { workspace = true, features = ["collate"] }
+gui-keymap = { workspace = true, features = ["egui"] }
+gui-quit = { workspace = true, features = ["ui"] }
+gui-theme = { workspace = true }
+gui-ui = { workspace = true }
+gui-window = { workspace = true, features = ["appkit"] }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

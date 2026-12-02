@@ -1,0 +1,29 @@
+[package]
+autotests = false
+name = "gui-keymap"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Keyboard bindings for the GUI suite: chords, keymaps, conflicts, overrides and shortcut-set import"
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+egui = { workspace = true, optional = true }
+gui-i18n = { workspace = true }
+gui-host = { workspace = true }
+# Chords and command refs are held in `Tracked` models.
+gui-tracked = { workspace = true }
+gui-ui-macros = { workspace = true }
+
+[features]
+# The egui key conversions.
+egui = ["dep:egui", "gui-host/ui"]

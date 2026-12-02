@@ -1,0 +1,21 @@
+[package]
+autotests = false
+name = "gui-fonts-build"
+publish = false
+description = "Embeds the optional gui-fonts faces from an app's build.rs, plus the EmbeddedFace type the generated table uses."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+autoexamples = false
+autobenches = false
+autobins = false
+
+[features]
+# Cut the `role ui` faces to the catalogs' characters (`Embed::subset_to`). Enable it only in an
+# app's `[build-dependencies]`, so the subsetter stays out of the app itself.
+
+[dependencies]
+
+[lints]
+workspace = true

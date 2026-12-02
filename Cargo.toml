@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+# libs/ holds the toolkit's own workspace and the patched egui and winit: dependencies, not members.
+exclude = ["libs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+skeleton-core = { path = "crates/skeleton-core" }
+skeleton-ui = { path = "crates/skeleton-ui" }
+# The GUI toolkit in libs/gui, imported as `gui`.
+gui = { path = "libs/gui/crates/gui", default-features = false }
+egui = { version = "0.37", default-features = false }
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+dirs = "6"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+
+# Every GUI dependency is in libs/ (see libs/README.md): the patched egui and winit the GUI
+# libraries need replace the crates.io releases. Cargo applies [patch] only from the root workspace, so every app
+# on the skeleton repeats this block verbatim.
+[patch.crates-io]
+ecolor = { path = "libs/egui/crates/ecolor" }
+emath = { path = "libs/egui/crates/emath" }
+epaint = { path = "libs/egui/crates/epaint" }
+epaint_default_fonts = { path = "libs/egui/crates/epaint_default_fonts" }
+egui = { path = "libs/egui/crates/egui" }
+egui-winit = { path = "libs/egui/crates/egui-winit" }
+egui-wgpu = { path = "libs/egui/crates/egui-wgpu" }
+egui_glow = { path = "libs/egui/crates/egui_glow" }
+eframe = { path = "libs/egui/crates/eframe" }
+winit = { path = "libs/winit" }

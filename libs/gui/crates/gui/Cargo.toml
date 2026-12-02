@@ -1,0 +1,29 @@
+[package]
+name = "gui"
+publish = false
+description = "The GUI toolkit in one dependency: one feature per optional crate, `ui` for the egui side"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+gui-behavior = { workspace = true }
+gui-host = { workspace = true }
+gui-i18n = { workspace = true }
+gui-theme = { workspace = true }
+egui = { workspace = true, optional = true }
+gui-ui = { workspace = true, optional = true }
+gui-keymap = { workspace = true, optional = true }
+gui-menu = { workspace = true, optional = true }
+
+[features]
+ui = ["dep:gui-ui", "dep:egui", "gui-host/ui"]
+ui-app = ["ui", "gui-ui/app"]
+ui-system_fonts = ["ui", "gui-ui/system_fonts"]
+keymap = ["dep:gui-keymap"]
+keymap-egui = ["keymap", "gui-keymap/egui"]
+menu = ["dep:gui-menu"]

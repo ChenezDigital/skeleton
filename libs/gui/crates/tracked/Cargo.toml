@@ -1,0 +1,24 @@
+[package]
+name = "gui-tracked"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Tracked<T>: app data whose every write moves a revision, so a reader compares two integers instead of the data"
+autotests = false
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lints]
+workspace = true
+
+# No dependencies but an optional serde, so engine crates can hold and move a revision without the UI.
+[dependencies]
+serde = { workspace = true, optional = true }
+
+[features]
+# `Serialize` and `Deserialize` for `Tracked<T>`: saved as its value, loaded as a new source.
+serde = ["dep:serde"]
+

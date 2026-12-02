@@ -1,0 +1,33 @@
+[package]
+name = "gui-ui"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Runtime, contract, components, panels and shell of the gui UI library, on egui"
+autotests = false
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lib]
+test = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["gui-ui-shell/app"]
+# Draw colour glyphs (COLR, sbix, CBDT), e.g. colour emoji.
+color_fonts = ["gui-ui-contract/color_fonts"]
+# Find installed fonts for characters the app's faces lack (desktop only).
+system_fonts = ["gui-ui-contract/system_fonts"]
+
+[dependencies]
+gui-ui-contract = { workspace = true }
+gui-ui-widgets = { workspace = true }
+gui-ui-panels = { workspace = true }
+gui-ui-shell = { workspace = true }

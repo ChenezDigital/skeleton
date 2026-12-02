@@ -1,0 +1,49 @@
+[package]
+name = "gui-ui-widgets"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Components of the gui UI library: buttons, choices, fields, lists, menus, pickers, tabs, tables and bars"
+autotests = false
+autoexamples = false
+autobenches = false
+autobins = false
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+# Files of other crates that this crate's build or tests read. CI selects this crate's tests
+# when one of them changes (gui-common-actions' select-platforms).
+[package.metadata.gui]
+reads = [
+    "crates/ui-contract/tests/fonts/NotoSansArabic-test.ttf",
+]
+
+[features]
+suite = ["testing", "gui-ui-contract/testing"]
+default = []
+# `gui_ui::testing` with the story helpers that show components.
+testing = ["gui-ui-contract/testing"]
+
+[dependencies]
+gui-ui-contract = { workspace = true }
+gui-behavior = { workspace = true }
+gui-keymap = { workspace = true, features = ["egui"] }
+gui-theme = { workspace = true }
+gui-ui-macros = { workspace = true }
+egui = { workspace = true }
+gui-host = { workspace = true }
+gui-i18n = { workspace = true, features = ["collate"] }
+smallvec = { workspace = true }
+serde = { workspace = true }
+# Picture rasterising: the bounded usvg/resvg stack every GUI app shares, without text or raster images.
+gui-svg = { workspace = true, features = ["draw"] }
+# A picture whose SVG is refused says why once, as the icon set does.
+log = { workspace = true }
+
